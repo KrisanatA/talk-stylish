@@ -266,6 +266,15 @@ $code-color: $sheet-green;
 .reveal .budget-out .r-stack { place-items: start; }
 .reveal .budget-out pre.ansi-out { font-size: 0.6em; }
 
+/* stylish's double (accounting) underline in printed output */
+.reveal pre.ansi-out .dbl-u { text-decoration: underline double; }
+/* accounting underlines stay ink-coloured, even under red text */
+.reveal pre.ansi-out span[style*="underline"],
+.reveal pre.ansi-out .dbl-u {
+  /* !important: fansi's inline text-decoration shorthand resets the colour */
+  text-decoration-color: $ink !important;
+}
+
 /* Appendix table: compact so it fits one slide */
 .reveal .appendix-table table { font-size: 0.5em; margin-top: 0.4em; }
 .reveal .appendix-table table td, .reveal .appendix-table table th { padding: 0.25em 0.6em; }

@@ -29,7 +29,15 @@ options(cli.num_colors = 256^3, width = 70, pillar.width = 70,
         pillar.neg = FALSE)
 knitr::opts_chunk$set(comment = "")
 knitr::knit_hooks$set(output = function(x, options) {
+  # drop pillar's underlined thousands digit (1800 -> 1800, not _1_800);
+  # stylish's own underlines wrap the whole value, so they stay
+  x <- gsub("\033\\[4m([0-9])\033\\[24m", "\\1", x)
+  # stylish's double underline (4 then 21) becomes a plain underline in
+  # fansi, so mark it and draw it as a real double line
+  x <- gsub("\033\\[4m\033\\[21m(.*?)\033\\[24m", "\\1", x, perl = TRUE)
   html <- fansi::sgr_to_html(fansi::html_esc(x), classes = FALSE)
+  html <- gsub("", '<span class="dbl-u">', html, fixed = TRUE)
+  html <- gsub("", "</span>", html, fixed = TRUE)
   paste0('\n```{=html}\n<pre class="ansi-out"><code>', html, "</code></pre>\n```\n")
 })
 
@@ -37,7 +45,7 @@ knitr::knit_hooks$set(output = function(x, options) {
 show_budget <- function(b) {
   print(b)
   # the real thread table, as printed by style(x)$note[[i]]
-  thread <- style(b$amount)$note[[3]]
+  thread <- style(b$monthly)$note[[3]]
   if (!is.null(thread)) print(thread[c("author", "text")])
   invisible(b)
 }
@@ -136,7 +144,7 @@ x
 #| echo: !expr 1
 budget <- tibble(
   item = c("Rent", "Groceries", "Coffee", "Refund", "Total"),
-  amount = new_style(c(450, 120, 240, -30, 780))
+  monthly = new_style(c(1800, 480, 240, -30, 2490))
 )
 snaps[[1]] <- budget
 ```
@@ -145,8 +153,8 @@ snaps[[1]] <- budget
 ```{r}
 #| label: budget-1
 #| echo: !expr 1
-budget <- budget |> mutate(amount = if_else(amount < 0,
-  add_style(amount, font = list(color = "red")), amount))
+budget <- budget |> mutate(monthly = if_else(monthly < 0,
+  add_style(monthly, font = list(color = "red")), monthly))
 snaps[[2]] <- budget
 ```
 :::
@@ -155,10 +163,10 @@ snaps[[2]] <- budget
 ```{r}
 #| label: budget-2
 #| echo: !expr 1:3
-budget$amount <- reply(budget$amount, 3,
+budget$monthly <- reply(budget$monthly, 3,
   "240 on coffee?!", author = "Mitch")
-budget$amount$cell$fill[3] <- "#FFE699"
-style(budget$amount)$note[[3]][c("author", "text")]
+budget$monthly$cell$fill[3] <- "#FFE699"
+style(budget$monthly)$note[[3]][c("author", "text")]
 snaps[[3]] <- budget
 ```
 :::
@@ -167,9 +175,9 @@ snaps[[3]] <- budget
 ```{r}
 #| label: budget-3
 #| echo: !expr 1:2
-budget$amount <- reply(budget$amount, 3,
+budget$monthly <- reply(budget$monthly, 3,
   "It's just 2 coffees per work day!!", author = "Krisanat")
-style(budget$amount)$note[[3]][c("author", "text")]
+style(budget$monthly)$note[[3]][c("author", "text")]
 snaps[[4]] <- budget
 ```
 :::
@@ -177,10 +185,10 @@ snaps[[4]] <- budget
 ::: {.fragment fragment-index=4}
 ```{r}
 #| label: budget-4
-#| echo: !expr 1
-budget <- budget |> mutate(amount = if_else(item == "Total",
-  add_style(amount, font = list(bold = TRUE,
-    underline = "double_accounting")), amount))
+#| echo: !expr 1:2
+budget$monthly$font$underline[4:5] <-
+  c("single_accounting", "double_accounting")
+budget$monthly$font$bold[5] <- TRUE
 snaps[[5]] <- budget
 ```
 :::
