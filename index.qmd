@@ -76,7 +76,7 @@ tabs <- function(active, reveal = FALSE) {
 **mixcel** brings the *worksheet* into R.
 
 ::: {.fragment}
-[What if we brought *Excel* into R?]{.green}
+[What if we implemented *Excel* in R?]{.green}
 :::
 :::
 
