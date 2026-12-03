@@ -36,10 +36,9 @@ knitr::knit_hooks$set(output = function(x, options) {
 # One step of the budget build-up: the table, and the thread once there is one
 show_budget <- function(b) {
   print(b)
+  # the real thread table, as printed by style(x)$note[[i]]
   thread <- style(b$amount)$note[[3]]
-  if (!is.null(thread)) {
-    cat(cli::col_grey(paste0("# ", thread$author, ": ", thread$text)), sep = "\n")
-  }
+  if (!is.null(thread)) print(thread[c("author", "text")])
   invisible(b)
 }
 snaps <- list()
@@ -168,9 +167,10 @@ snaps[[2]] <- budget
 ::: {.fragment fragment-index=2}
 ```{r}
 #| label: budget-2
-#| echo: !expr 1
+#| echo: !expr 1:2
 budget$amount <- reply(budget$amount, 3,
   "210 on coffee?!", author = "Krisanat")
+style(budget$amount)$note[[3]][c("author", "text")]
 snaps[[3]] <- budget
 ```
 :::
@@ -178,9 +178,10 @@ snaps[[3]] <- budget
 ::: {.fragment fragment-index=3}
 ```{r}
 #| label: budget-3
-#| echo: !expr 1
+#| echo: !expr 1:2
 budget$amount <- reply(budget$amount, 3,
   "Not absurd: 40 flat whites.", author = "Mitchell")
+style(budget$amount)$note[[3]][c("author", "text")]
 snaps[[4]] <- budget
 ```
 :::
