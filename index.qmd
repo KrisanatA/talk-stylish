@@ -181,7 +181,7 @@ snaps[[3]] <- budget
 #| label: budget-3
 #| echo: !expr 1:2
 budget$amount <- reply(budget$amount, 3,
-  "Not absurd: two coffees per work day.", author = "Krisanat")
+  "It's just 2 coffees per work day!!", author = "Krisanat")
 style(budget$amount)$note[[3]][c("author", "text")]
 snaps[[4]] <- budget
 ```
