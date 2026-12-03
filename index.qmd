@@ -164,7 +164,7 @@ Cell styles, without the spreadsheet.
   <text x="330" y="105" class="b-note" text-anchor="middle">cell styles</text>
   <text x="650" y="105" class="b-note" text-anchor="middle">read .xls / .xlsx</text>
   <text x="920" y="105" class="b-note" text-anchor="middle">vecvec cells</text>
-  <text x="1060" y="225" class="b-label" fill="#1e6b45" text-anchor="end">stylish</text>
+  <text x="1060" y="160" class="b-label" fill="#1e6b45" text-anchor="end">stylish</text>
   <text x="560" y="215" class="b-note" text-anchor="middle">any vector</text>
   <text x="760" y="215" class="b-note" text-anchor="middle">S7</text>
   <text x="960" y="215" class="b-note" text-anchor="middle">notes &amp; threads</text>
@@ -191,3 +191,226 @@ Cell styles, without the spreadsheet.
 | `font` | `cell` | `note` | `other` |
 |:--|:--|:--|:--|
 | family, size, bold, italic, underline, strike, colour | fill, alignment, borders per side | a note or a thread per element | anything else (e.g. `locked`) |
+
+<!-- Sheet 3: construct --------------------------------------------------- -->
+
+## {.section-slide background-image="img/grid.svg" background-size="120px 36px" background-repeat="repeat"}
+
+::: {.section-title}
+[Sheet 3 · construct]{.kicker}
+
+[Making a styled vector]{.section-heading}
+
+One constructor, four parts.
+:::
+
+`r tabs("construct")`
+
+## `new_style()` wraps any vector
+
+```{r}
+#| label: new-style
+x <- new_style(
+  c(12.1, 13.4, 99),
+  font = list(family = "Calibri", bold = c(FALSE, FALSE, TRUE)),
+  cell = list(fill = c(NA, NA, "yellow")),
+  note = c(NA, NA, "Sensor fault?")
+)
+```
+
+- Each style is **length 1** (recycled) or **one per element**, with `NA` for unset
+- Styles are grouped: part → group → property, e.g. `cell$border$left$style`
+
+::: {.fragment .muted .small}
+We'll look at `x` later. Promise.
+:::
+
+## What's inside?
+
+::: {.columns}
+::: {.column width="50%"}
+```{r}
+x$font$bold
+x$cell$fill
+x$font$family
+```
+:::
+::: {.column width="50%"}
+```{r}
+x$note
+names(style(x))
+```
+:::
+:::
+
+::: {.small}
+`$` reads (and writes) styles. Colours are stored as `"#RRGGBB"`, and every property is stored in full.
+:::
+
+## The style hierarchy
+
+| Part | Style | Values |
+|:--|:--|:--|
+| `font` | `family`, `size` | `"Calibri"`, size in points |
+| | `bold`, `italic`, `strike` | `TRUE` or `FALSE` |
+| | `underline` | `"single"`, `"double"`, `"single_accounting"`, `"double_accounting"` |
+| | `vert_align`, `color` | `"superscript"`, ...; a colour |
+| `cell` | `fill` | a colour |
+| `cell$align` | `horizontal`, `vertical` | `"left"`, `"center"`, `"fill"`, `"distributed"`, ... |
+| `cell$border` | `left`, `right`, `top`, `bottom` | each a `style` (`"thin"`, `"double"`, ...) and a `color` |
+| `note` | | a string or a thread per element |
+| `other` | | anything else, e.g. `locked`, not validated |
+
+## Validated as you go
+
+```{r}
+#| label: borders
+b <- new_style(
+  c(5, 3, 8),
+  cell = list(border = list(style = "thin", bottom = list(style = "double")))
+)
+b$cell$border$left$style
+b$cell$border$bottom$style
+```
+
+::: {.fragment}
+```{r}
+#| error: true
+new_style(1:3, font = list(color = "not a colour"))
+new_style(1:3, font = list(bold = c(TRUE, FALSE)))
+```
+:::
+
+## Changing styles
+
+::: {.columns}
+::: {.column width="50%"}
+```{r}
+y <- new_style(1:3)
+y$cell$fill <- c("red", NA, NA)
+y$font$bold <- TRUE
+y$cell$fill
+```
+:::
+::: {.column width="50%"}
+```{r}
+# change some, keep the rest
+y2 <- add_style(
+  y, font = list(italic = TRUE)
+)
+y2$font$bold
+y2$font$italic
+```
+:::
+:::
+
+::: {.small}
+`new_style()` replaces every style; `add_style()` changes only the ones you give it.
+:::
+
+## Any vector, keeping its behaviour
+
+```{r}
+#| label: other-types
+d <- new_style(as.Date("2026-12-03") + 0:1, cell = list(fill = "lightblue"))
+class(d)
+months(d)
+
+f <- new_style(factor(c("low", "high")), font = list(italic = TRUE))
+levels(f)
+
+w <- new_style(1:3, other = list(locked = c(TRUE, TRUE, FALSE)))
+w$other$locked
+```
+
+<!-- Sheet 4: compute ----------------------------------------------------- -->
+
+## {.section-slide background-image="img/grid.svg" background-size="120px 36px" background-repeat="repeat"}
+
+::: {.section-title}
+[Sheet 4 · compute]{.kicker}
+
+[It's still your data]{.section-heading}
+
+Arithmetic, summaries and models, with the styles along for the ride.
+:::
+
+`r tabs("compute")`
+
+## Compute like the data
+
+::: {.columns}
+::: {.column width="50%"}
+```{r}
+mean(x)
+range(x)
+x > 50
+```
+:::
+::: {.column width="50%"}
+```{r}
+fit <- lm(x ~ seq_along(x))
+coef(fit)
+```
+:::
+:::
+
+::: {.small}
+Summaries return plain values. Comparisons and logical operators return plain values too: they are questions about the data.
+:::
+
+## Combining styles: keep what matches
+
+::: {.r-hstack style="justify-content:flex-start; font-size:0.9em; margin: 0.6em 0 0.8em;"}
+[1]{.chip style="color:#d12b2b; font-weight:700;"}
+[+]{.eq}
+[1]{.chip style="color:#d12b2b; font-style:italic;"}
+[=]{.eq}
+[2]{.chip style="color:#d12b2b;"}
+:::
+
+```{r}
+#| label: combine
+red_bold <- new_style(1:2, font = list(color = "red", bold = TRUE))
+red_italic <- new_style(1:2, font = list(color = "red", italic = TRUE))
+
+style(red_bold + red_italic)$font[c("color", "bold", "italic")] |> str()
+style(red_bold + 1)$font$bold
+```
+
+## Styles follow the elements
+
+```{r}
+#| label: follow
+x$cell$fill
+style(x[c(3, 1)])$cell$fill
+style(c(x, new_style(7, cell = list(fill = "red"))))$cell$fill
+style(rev(x))$font$bold
+```
+
+::: {.small}
+Subsetting, `c()`, `rep()`, `rev()` and `unique()` keep each value's styles. `[<-` with a styled value copies its styles.
+:::
+
+## Your own rules, with S7
+
+`combine_styles()` is an S7 generic that dispatches on **both** operands.
+
+```{r}
+#| label: extend
+library(S7)
+tagged <- new_class("tagged", parent = stylish)
+
+method(combine_styles, list(tagged, tagged)) <- function(x, y, ...) {
+  s <- style(x)
+  s$other$op <- rep("computed", length(unstyle(x)))
+  s
+}
+
+t1 <- tagged(c(1, 2), font = list(bold = TRUE))
+style(t1 + t1)$other$op
+```
+
+::: {.small .muted}
+Idea: a conditional-formatting subclass, where arithmetic updates a colour scale instead of dropping the fill.
+:::
