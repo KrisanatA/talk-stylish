@@ -265,3 +265,7 @@ $code-color: $sheet-green;
 .reveal .r-stack pre.ansi-out { margin: 0; }
 .reveal .budget-out .r-stack { place-items: start; }
 .reveal .budget-out pre.ansi-out { font-size: 0.6em; }
+
+/* Appendix table: compact so it fits one slide */
+.reveal .appendix-table table { font-size: 0.5em; margin-top: 0.4em; }
+.reveal .appendix-table table td, .reveal .appendix-table table th { padding: 0.25em 0.6em; }

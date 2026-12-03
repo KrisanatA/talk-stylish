@@ -256,3 +256,24 @@ show_budget(snaps[[5]])
 [`pak::pak("KrisanatA/stylish")`]{.authors}
 
 :::
+
+<!-- Appendix ------------------------------------------------------------- -->
+
+## The style hierarchy {data-kicker="Appendix"}
+
+[Styles are grouped: part → group → property, e.g. `x$font$bold`, `x$cell$border$left$style`.]{.small}
+
+::: {.appendix-table}
+| Part | Style | Values |
+|:--|:--|:--|
+| `font` | `family`, `size` | `"Calibri"`, size in points |
+| | `bold`, `italic`, `strike` | `TRUE` or `FALSE` |
+| | `underline` | `"none"`, `"single"`, `"double"`, `"single_accounting"`, `"double_accounting"` |
+| | `vert_align` | `"baseline"`, `"superscript"`, `"subscript"` |
+| | `color` | a colour |
+| `cell` | `fill` | a colour |
+| `cell$align` | `horizontal`, `vertical` | `"left"`, `"center"`, `"fill"`, `"distributed"`, ... |
+| `cell$border` | `left`, `right`, `top`, `bottom` | each a `style` (`"thin"`, `"double"`, ...) and a `color` |
+| `note` | | a string or a thread per element |
+| `other` | | anything else, e.g. `locked`, not validated |
+:::
