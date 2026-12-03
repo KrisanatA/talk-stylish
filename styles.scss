@@ -259,9 +259,9 @@ $code-color: $sheet-green;
 }
 
 /* The budget build-up: small code steps, stacked outputs on the right */
-.reveal .budget-code pre code { font-size: 0.85em; }
+.reveal .budget-code pre code { font-size: 0.74em; }
 .reveal .budget-code div.sourceCode { margin: 0 0 0.35em; }
 .reveal .budget-code pre.ansi-out { display: none; }
 .reveal .r-stack pre.ansi-out { margin: 0; }
 .reveal .budget-out .r-stack { place-items: start; }
-.reveal .budget-out pre.ansi-out { font-size: 0.64em; }
+.reveal .budget-out pre.ansi-out { font-size: 0.6em; }

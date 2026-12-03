@@ -143,13 +143,13 @@ x
 ## A spreadsheet in your console {data-kicker="Printing"}
 
 ::: {.columns}
-::: {.column width="60%" .budget-code}
+::: {.column width="52%" .budget-code}
 ```{r}
 #| label: budget-0
 #| echo: !expr 1
 budget <- tibble(
   item = c("Rent", "Groceries", "Coffee", "Refund", "Total"),
-  amount = new_style(c(450, 120, 210, -30, 750))
+  amount = new_style(c(450, 120, 240, -30, 780))
 )
 snaps[[1]] <- budget
 ```
@@ -167,9 +167,10 @@ snaps[[2]] <- budget
 ::: {.fragment fragment-index=2}
 ```{r}
 #| label: budget-2
-#| echo: !expr 1:2
+#| echo: !expr 1:3
 budget$amount <- reply(budget$amount, 3,
-  "210 on coffee?!", author = "Krisanat")
+  "240 on coffee?!", author = "Mitch")
+budget$amount$cell$fill[3] <- "#FFE699"
 style(budget$amount)$note[[3]][c("author", "text")]
 snaps[[3]] <- budget
 ```
@@ -180,7 +181,7 @@ snaps[[3]] <- budget
 #| label: budget-3
 #| echo: !expr 1:2
 budget$amount <- reply(budget$amount, 3,
-  "Not absurd: 40 flat whites.", author = "Mitchell")
+  "Not absurd: two coffees per work day.", author = "Krisanat")
 style(budget$amount)$note[[3]][c("author", "text")]
 snaps[[4]] <- budget
 ```
@@ -198,7 +199,7 @@ snaps[[5]] <- budget
 :::
 :::
 
-::: {.column width="40%" .budget-out}
+::: {.column width="48%" .budget-out}
 ::: {.r-stack}
 ::: {.fragment .fade-out fragment-index=1}
 ```{r}
