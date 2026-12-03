@@ -96,7 +96,7 @@
     code span.vs { color: #032f62; } /* VerbatimString */
     code span.wa { color: #ff5555; } /* Warning */
   </style>
-  <link rel="stylesheet" href="index_files/libs/revealjs/dist/theme/quarto-f1e26d9c43b43985a82b9f2cbace897d.css">
+  <link rel="stylesheet" href="index_files/libs/revealjs/dist/theme/quarto-86af0c1ab3df849d1f63c9f6b75b0494.css">
   <link href="index_files/libs/revealjs/plugin/quarto-line-highlight/line-highlight.css" rel="stylesheet">
   <link href="index_files/libs/revealjs/plugin/reveal-menu/menu.css" rel="stylesheet">
   <link href="index_files/libs/revealjs/plugin/reveal-menu/quarto-menu.css" rel="stylesheet">
@@ -274,21 +274,21 @@
 <div class="cell">
 <div class="sourceCode cell-code" id="cb4"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="" aria-hidden="true" tabindex="-1"></a>budget <span class="ot">&lt;-</span> <span class="fu">tibble</span>(</span>
 <span id="cb4-2"><a href="" aria-hidden="true" tabindex="-1"></a>  <span class="at">item =</span> <span class="fu">c</span>(<span class="st">"Rent"</span>, <span class="st">"Groceries"</span>, <span class="st">"Coffee"</span>, <span class="st">"Refund"</span>, <span class="st">"Total"</span>),</span>
-<span id="cb4-3"><a href="" aria-hidden="true" tabindex="-1"></a>  <span class="at">amount =</span> <span class="fu">new_style</span>(<span class="fu">c</span>(<span class="dv">450</span>, <span class="dv">120</span>, <span class="dv">240</span>, <span class="sc">-</span><span class="dv">30</span>, <span class="dv">780</span>))</span>
+<span id="cb4-3"><a href="" aria-hidden="true" tabindex="-1"></a>  <span class="at">monthly =</span> <span class="fu">new_style</span>(<span class="fu">c</span>(<span class="dv">1800</span>, <span class="dv">480</span>, <span class="dv">240</span>, <span class="sc">-</span><span class="dv">30</span>, <span class="dv">2490</span>))</span>
 <span id="cb4-4"><a href="" aria-hidden="true" tabindex="-1"></a>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div>
 <div class="fragment" data-fragment-index="1">
 <div class="cell">
-<div class="sourceCode cell-code" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="" aria-hidden="true" tabindex="-1"></a>budget <span class="ot">&lt;-</span> budget <span class="sc">|&gt;</span> <span class="fu">mutate</span>(<span class="at">amount =</span> <span class="fu">if_else</span>(amount <span class="sc">&lt;</span> <span class="dv">0</span>,</span>
-<span id="cb5-2"><a href="" aria-hidden="true" tabindex="-1"></a>  <span class="fu">add_style</span>(amount, <span class="at">font =</span> <span class="fu">list</span>(<span class="at">color =</span> <span class="st">"red"</span>)), amount))</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="sourceCode cell-code" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="" aria-hidden="true" tabindex="-1"></a>budget <span class="ot">&lt;-</span> budget <span class="sc">|&gt;</span> <span class="fu">mutate</span>(<span class="at">monthly =</span> <span class="fu">if_else</span>(monthly <span class="sc">&lt;</span> <span class="dv">0</span>,</span>
+<span id="cb5-2"><a href="" aria-hidden="true" tabindex="-1"></a>  <span class="fu">add_style</span>(monthly, <span class="at">font =</span> <span class="fu">list</span>(<span class="at">color =</span> <span class="st">"red"</span>)), monthly))</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div>
 </div>
 <div class="fragment" data-fragment-index="2">
 <div class="cell">
-<div class="sourceCode cell-code" id="cb6"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a href="" aria-hidden="true" tabindex="-1"></a>budget<span class="sc">$</span>amount <span class="ot">&lt;-</span> <span class="fu">reply</span>(budget<span class="sc">$</span>amount, <span class="dv">3</span>,</span>
+<div class="sourceCode cell-code" id="cb6"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a href="" aria-hidden="true" tabindex="-1"></a>budget<span class="sc">$</span>monthly <span class="ot">&lt;-</span> <span class="fu">reply</span>(budget<span class="sc">$</span>monthly, <span class="dv">3</span>,</span>
 <span id="cb6-2"><a href="" aria-hidden="true" tabindex="-1"></a>  <span class="st">"240 on coffee?!"</span>, <span class="at">author =</span> <span class="st">"Mitch"</span>)</span>
-<span id="cb6-3"><a href="" aria-hidden="true" tabindex="-1"></a>budget<span class="sc">$</span>amount<span class="sc">$</span>cell<span class="sc">$</span>fill[<span class="dv">3</span>] <span class="ot">&lt;-</span> <span class="st">"#FFE699"</span></span>
-<span id="cb6-4"><a href="" aria-hidden="true" tabindex="-1"></a><span class="fu">style</span>(budget<span class="sc">$</span>amount)<span class="sc">$</span>note[[<span class="dv">3</span>]][<span class="fu">c</span>(<span class="st">"author"</span>, <span class="st">"text"</span>)]</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<span id="cb6-3"><a href="" aria-hidden="true" tabindex="-1"></a>budget<span class="sc">$</span>monthly<span class="sc">$</span>cell<span class="sc">$</span>fill[<span class="dv">3</span>] <span class="ot">&lt;-</span> <span class="st">"#FFE699"</span></span>
+<span id="cb6-4"><a href="" aria-hidden="true" tabindex="-1"></a><span class="fu">style</span>(budget<span class="sc">$</span>monthly)<span class="sc">$</span>note[[<span class="dv">3</span>]][<span class="fu">c</span>(<span class="st">"author"</span>, <span class="st">"text"</span>)]</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <pre class="ansi-out"><code><span style="color: #949494;"># A tibble: 1 × 2</span>
   author text           
   <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>  <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>          
@@ -298,9 +298,9 @@
 </div>
 <div class="fragment" data-fragment-index="3">
 <div class="cell">
-<div class="sourceCode cell-code" id="cb7"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href="" aria-hidden="true" tabindex="-1"></a>budget<span class="sc">$</span>amount <span class="ot">&lt;-</span> <span class="fu">reply</span>(budget<span class="sc">$</span>amount, <span class="dv">3</span>,</span>
+<div class="sourceCode cell-code" id="cb7"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href="" aria-hidden="true" tabindex="-1"></a>budget<span class="sc">$</span>monthly <span class="ot">&lt;-</span> <span class="fu">reply</span>(budget<span class="sc">$</span>monthly, <span class="dv">3</span>,</span>
 <span id="cb7-2"><a href="" aria-hidden="true" tabindex="-1"></a>  <span class="st">"It's just 2 coffees per work day!!"</span>, <span class="at">author =</span> <span class="st">"Krisanat"</span>)</span>
-<span id="cb7-3"><a href="" aria-hidden="true" tabindex="-1"></a><span class="fu">style</span>(budget<span class="sc">$</span>amount)<span class="sc">$</span>note[[<span class="dv">3</span>]][<span class="fu">c</span>(<span class="st">"author"</span>, <span class="st">"text"</span>)]</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<span id="cb7-3"><a href="" aria-hidden="true" tabindex="-1"></a><span class="fu">style</span>(budget<span class="sc">$</span>monthly)<span class="sc">$</span>note[[<span class="dv">3</span>]][<span class="fu">c</span>(<span class="st">"author"</span>, <span class="st">"text"</span>)]</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <pre class="ansi-out"><code><span style="color: #949494;"># A tibble: 2 × 2</span>
   author   text                              
   <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>    <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>                             
@@ -311,9 +311,9 @@
 </div>
 <div class="fragment" data-fragment-index="4">
 <div class="cell">
-<div class="sourceCode cell-code" id="cb8"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a href="" aria-hidden="true" tabindex="-1"></a>budget <span class="ot">&lt;-</span> budget <span class="sc">|&gt;</span> <span class="fu">mutate</span>(<span class="at">amount =</span> <span class="fu">if_else</span>(item <span class="sc">==</span> <span class="st">"Total"</span>,</span>
-<span id="cb8-2"><a href="" aria-hidden="true" tabindex="-1"></a>  <span class="fu">add_style</span>(amount, <span class="at">font =</span> <span class="fu">list</span>(<span class="at">bold =</span> <span class="cn">TRUE</span>,</span>
-<span id="cb8-3"><a href="" aria-hidden="true" tabindex="-1"></a>    <span class="at">underline =</span> <span class="st">"double_accounting"</span>)), amount))</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="sourceCode cell-code" id="cb8"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a href="" aria-hidden="true" tabindex="-1"></a>budget<span class="sc">$</span>monthly<span class="sc">$</span>font<span class="sc">$</span>underline[<span class="dv">4</span><span class="sc">:</span><span class="dv">5</span>] <span class="ot">&lt;-</span></span>
+<span id="cb8-2"><a href="" aria-hidden="true" tabindex="-1"></a>  <span class="fu">c</span>(<span class="st">"single_accounting"</span>, <span class="st">"double_accounting"</span>)</span>
+<span id="cb8-3"><a href="" aria-hidden="true" tabindex="-1"></a>budget<span class="sc">$</span>monthly<span class="sc">$</span>font<span class="sc">$</span>bold[<span class="dv">5</span>] <span class="ot">&lt;-</span> <span class="cn">TRUE</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div>
 </div>
 </div><div class="column budget-out" style="width:48%;">
@@ -321,39 +321,39 @@
 <div class="fragment fade-out" data-fragment-index="1">
 <div class="cell">
 <pre class="ansi-out"><code><span style="color: #949494;"># A tibble: 5 × 2</span>
-  item      amount
-  <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>     <span style="color: #949494; font-style: italic;">&lt;dbl~&gt;</span>
-<span style="color: #BCBCBC;">1</span> Rent      450   
-<span style="color: #BCBCBC;">2</span> Groceries 120   
-<span style="color: #BCBCBC;">3</span> Coffee    240   
-<span style="color: #BCBCBC;">4</span> Refund    -30   
-<span style="color: #BCBCBC;">5</span> Total     780   
+  item      monthly
+  <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>     <span style="color: #949494; font-style: italic;">&lt;dbl~&gt;</span> 
+<span style="color: #BCBCBC;">1</span> Rent      1800   
+<span style="color: #BCBCBC;">2</span> Groceries  480   
+<span style="color: #BCBCBC;">3</span> Coffee     240   
+<span style="color: #BCBCBC;">4</span> Refund     -30   
+<span style="color: #BCBCBC;">5</span> Total     2490   
 </code></pre>
 </div>
 </div>
 <div class="fragment fade-in-then-out" data-fragment-index="1">
 <div class="cell">
 <pre class="ansi-out"><code><span style="color: #949494;"># A tibble: 5 × 2</span>
-  item      amount
-  <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>     <span style="color: #949494; font-style: italic;">&lt;dbl~&gt;</span>
-<span style="color: #BCBCBC;">1</span> Rent      450   
-<span style="color: #BCBCBC;">2</span> Groceries 120   
-<span style="color: #BCBCBC;">3</span> Coffee    240   
-<span style="color: #BCBCBC;">4</span> Refund    <span style="color: #FF0000;">-30</span>   
-<span style="color: #BCBCBC;">5</span> Total     780   
+  item      monthly
+  <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>     <span style="color: #949494; font-style: italic;">&lt;dbl~&gt;</span> 
+<span style="color: #BCBCBC;">1</span> Rent      1800   
+<span style="color: #BCBCBC;">2</span> Groceries  480   
+<span style="color: #BCBCBC;">3</span> Coffee     240   
+<span style="color: #BCBCBC;">4</span> Refund     <span style="color: #FF0000;">-30</span>   
+<span style="color: #BCBCBC;">5</span> Total     2490   
 </code></pre>
 </div>
 </div>
 <div class="fragment fade-in-then-out" data-fragment-index="2">
 <div class="cell">
 <pre class="ansi-out"><code><span style="color: #949494;"># A tibble: 5 × 2</span>
-  item      amount
-  <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>     <span style="color: #949494; font-style: italic;">&lt;dbl~&gt;</span>
-<span style="color: #BCBCBC;">1</span> Rent      450   
-<span style="color: #BCBCBC;">2</span> Groceries 120   
-<span style="color: #BCBCBC;">3</span> Coffee    <span style="background-color: #FFE699;">240</span><span style="color: #555555;">*</span>  
-<span style="color: #BCBCBC;">4</span> Refund    <span style="color: #FF0000;">-30</span>   
-<span style="color: #BCBCBC;">5</span> Total     780   
+  item      monthly
+  <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>     <span style="color: #949494; font-style: italic;">&lt;dbl~&gt;</span> 
+<span style="color: #BCBCBC;">1</span> Rent      1800   
+<span style="color: #BCBCBC;">2</span> Groceries  480   
+<span style="color: #BCBCBC;">3</span> Coffee    <span style="background-color: #FFE699;"> 240</span><span style="color: #555555;">*</span>  
+<span style="color: #BCBCBC;">4</span> Refund     <span style="color: #FF0000;">-30</span>   
+<span style="color: #BCBCBC;">5</span> Total     2490   
 <span style="color: #949494;"># A tibble: 1 × 2</span>
   author text           
   <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>  <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>          
@@ -364,13 +364,13 @@
 <div class="fragment fade-in-then-out" data-fragment-index="3">
 <div class="cell">
 <pre class="ansi-out"><code><span style="color: #949494;"># A tibble: 5 × 2</span>
-  item      amount
-  <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>     <span style="color: #949494; font-style: italic;">&lt;dbl~&gt;</span>
-<span style="color: #BCBCBC;">1</span> Rent      450   
-<span style="color: #BCBCBC;">2</span> Groceries 120   
-<span style="color: #BCBCBC;">3</span> Coffee    <span style="background-color: #FFE699;">240</span><span style="color: #555555;">*</span>  
-<span style="color: #BCBCBC;">4</span> Refund    <span style="color: #FF0000;">-30</span>   
-<span style="color: #BCBCBC;">5</span> Total     780   
+  item      monthly
+  <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>     <span style="color: #949494; font-style: italic;">&lt;dbl~&gt;</span> 
+<span style="color: #BCBCBC;">1</span> Rent      1800   
+<span style="color: #BCBCBC;">2</span> Groceries  480   
+<span style="color: #BCBCBC;">3</span> Coffee    <span style="background-color: #FFE699;"> 240</span><span style="color: #555555;">*</span>  
+<span style="color: #BCBCBC;">4</span> Refund     <span style="color: #FF0000;">-30</span>   
+<span style="color: #BCBCBC;">5</span> Total     2490   
 <span style="color: #949494;"># A tibble: 2 × 2</span>
   author   text                              
   <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>    <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>                             
@@ -382,13 +382,13 @@
 <div class="fragment fade-in" data-fragment-index="4">
 <div class="cell">
 <pre class="ansi-out"><code><span style="color: #949494;"># A tibble: 5 × 2</span>
-  item      amount
-  <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>     <span style="color: #949494; font-style: italic;">&lt;dbl~&gt;</span>
-<span style="color: #BCBCBC;">1</span> Rent      450   
-<span style="color: #BCBCBC;">2</span> Groceries 120   
-<span style="color: #BCBCBC;">3</span> Coffee    <span style="background-color: #FFE699;">240</span><span style="color: #555555;">*</span>  
-<span style="color: #BCBCBC;">4</span> Refund    <span style="color: #FF0000;">-30</span>   
-<span style="color: #BCBCBC;">5</span> Total     <span style="font-weight: bold; text-decoration: underline;">780</span>   
+  item      monthly
+  <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>     <span style="color: #949494; font-style: italic;">&lt;dbl~&gt;</span> 
+<span style="color: #BCBCBC;">1</span> Rent      1800   
+<span style="color: #BCBCBC;">2</span> Groceries  480   
+<span style="color: #BCBCBC;">3</span> Coffee    <span style="background-color: #FFE699;"> 240</span><span style="color: #555555;">*</span>  
+<span style="color: #BCBCBC;">4</span> Refund    <span style="text-decoration: underline;"> </span><span style="color: #FF0000; text-decoration: underline;">-30</span>   
+<span style="color: #BCBCBC;">5</span> Total     <span class="dbl-u"><span style="font-weight: bold;">2490</span></span>   
 <span style="color: #949494;"># A tibble: 2 × 2</span>
   author   text                              
   <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>    <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>                             
