@@ -236,3 +236,15 @@ $code-color: $sheet-green;
 .reveal table code { font-size: 0.95em; }
 
 .reveal .note-line { font-size: 0.75em; margin-top: 1em; }
+
+/* Small uppercase label above a slide's heading */
+.reveal .slides section[data-kicker]::before {
+  content: attr(data-kicker);
+  display: block;
+  font-size: 0.5em;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #c4572b;
+  margin-bottom: 0.2em;
+}

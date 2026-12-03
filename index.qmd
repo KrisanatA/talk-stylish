@@ -1,5 +1,5 @@
 ---
-pagetitle: "stylish: what if Excel lived in R?"
+pagetitle: "stylish: all the awful metadata, on any vector"
 author:
   - Krisanat Anukarnsakulchularp
   - Mitchell O'Hara-Wild
@@ -52,13 +52,13 @@ tabs <- function(active, reveal = FALSE) {
 
 [stylish]{.title-text}
 
-[What if Excel lived in R?]{.subtitle}
+[All the awful metadata, on any vector]{.subtitle}
 
 [Krisanat Anukarnsakulchularp · Mitchell O'Hara-Wild]{.authors}
 
 :::
 
-## A cell is more than a value
+## A cell is more than a value {data-kicker="The idea"}
 
 ::: {.cell-anatomy}
 - value: `99`
@@ -82,7 +82,7 @@ tabs <- function(active, reveal = FALSE) {
 
 `r tabs("mixcel")`
 
-## stylish: styles on any vector
+## stylish: styles on any vector {data-kicker="The branch"}
 
 ::: {.columns}
 ::: {.column width="58%"}
@@ -128,7 +128,7 @@ x
 
 `r tabs("?")`
 
-## A spreadsheet in your console
+## A spreadsheet in your console {data-kicker="Printing"}
 
 ::: {.columns}
 ::: {.column width="58%" .smaller-code}
