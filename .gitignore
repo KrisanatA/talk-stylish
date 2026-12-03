@@ -5,3 +5,5 @@
 /_site/
 index_files/
 index.html
+/.check/
+index.knit.md

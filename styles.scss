@@ -248,3 +248,20 @@ $code-color: $sheet-green;
   color: #c4572b;
   margin-bottom: 0.2em;
 }
+
+/* Claude's pixel logo next to the name on the title slide */
+.reveal img.claude-icon {
+  height: 0.95em;
+  width: auto;
+  margin: 0 0.3em 0 0;
+  vertical-align: -0.12em;
+  image-rendering: pixelated;
+}
+
+/* The budget build-up: small code steps, stacked outputs on the right */
+.reveal .budget-code pre code { font-size: 0.85em; }
+.reveal .budget-code div.sourceCode { margin: 0 0 0.35em; }
+.reveal .budget-code pre.ansi-out { display: none; }
+.reveal .r-stack pre.ansi-out { margin: 0; }
+.reveal .budget-out .r-stack { place-items: start; }
+.reveal .budget-out pre.ansi-out { font-size: 0.64em; }

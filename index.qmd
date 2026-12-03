@@ -24,12 +24,25 @@ library(stylish)
 library(dplyr, warn.conflicts = FALSE)
 
 # Keep the colours in the knitted output, and turn them into HTML
-options(cli.num_colors = 256^3, width = 70, pillar.width = 70)
+# pillar.neg = FALSE so negatives are only red once we style them
+options(cli.num_colors = 256^3, width = 70, pillar.width = 70,
+        pillar.neg = FALSE)
 knitr::opts_chunk$set(comment = "")
 knitr::knit_hooks$set(output = function(x, options) {
   html <- fansi::sgr_to_html(fansi::html_esc(x), classes = FALSE)
   paste0('\n```{=html}\n<pre class="ansi-out"><code>', html, "</code></pre>\n```\n")
 })
+
+# One step of the budget build-up: the table, and the thread once there is one
+show_budget <- function(b) {
+  print(b)
+  thread <- style(b$amount)$note[[3]]
+  if (!is.null(thread)) {
+    cat(cli::col_grey(paste0("# ", thread$author, ": ", thread$text)), sep = "\n")
+  }
+  invisible(b)
+}
+snaps <- list()
 
 # Sheet tabs along the bottom of each slide
 tabs <- function(active, reveal = FALSE) {
@@ -54,7 +67,7 @@ tabs <- function(active, reveal = FALSE) {
 
 [All the awful metadata, on any vector]{.subtitle}
 
-[Krisanat Anukarnsakulchularp · Mitchell O'Hara-Wild]{.authors}
+[Krisanat Anukarnsakulchularp · Mitchell O'Hara-Wild · ![](img/claude.svg){.claude-icon fig-alt="Claude logo"}Claude]{.authors}
 
 :::
 
@@ -131,37 +144,95 @@ x
 ## A spreadsheet in your console {data-kicker="Printing"}
 
 ::: {.columns}
-::: {.column width="58%" .smaller-code}
+::: {.column width="60%" .budget-code}
 ```{r}
-#| label: budget
-#| output: false
+#| label: budget-0
+#| echo: !expr 1
 budget <- tibble(
-  item = new_style(
-    c("Rent", "Groceries", "Coffee",
-      "Refund", "Total"),
-    font = list(bold = c(rep(FALSE, 4), TRUE))
-  ),
-  amount = c(1800, 420, 96, -80, 2236)
-) |>
-  mutate(amount = case_when(
-    amount < 0 ~ add_style(amount,
-      font = list(color = "red")),
-    item == "Total" ~ add_style(amount,
-      font = list(bold = TRUE,
-                  underline = "double_accounting")),
-    item == "Coffee" ~ add_style(amount,
-      cell = list(fill = "#FFE699"),
-      note = "Too much?"),
-    .default = amount
-  ))
+  item = c("Rent", "Groceries", "Coffee", "Refund", "Total"),
+  amount = new_style(c(450, 120, 210, -30, 750))
+)
+snaps[[1]] <- budget
+```
+
+::: {.fragment fragment-index=1}
+```{r}
+#| label: budget-1
+#| echo: !expr 1
+budget <- budget |> mutate(amount = if_else(amount < 0,
+  add_style(amount, font = list(color = "red")), amount))
+snaps[[2]] <- budget
 ```
 :::
-::: {.column width="42%"}
-::: {.fragment .big-out}
+
+::: {.fragment fragment-index=2}
+```{r}
+#| label: budget-2
+#| echo: !expr 1
+budget$amount <- reply(budget$amount, 3,
+  "210 on coffee?!", author = "Krisanat")
+snaps[[3]] <- budget
+```
+:::
+
+::: {.fragment fragment-index=3}
+```{r}
+#| label: budget-3
+#| echo: !expr 1
+budget$amount <- reply(budget$amount, 3,
+  "Not absurd: 40 flat whites.", author = "Mitchell")
+snaps[[4]] <- budget
+```
+:::
+
+::: {.fragment fragment-index=4}
+```{r}
+#| label: budget-4
+#| echo: !expr 1
+budget <- budget |> mutate(amount = if_else(item == "Total",
+  add_style(amount, font = list(bold = TRUE,
+    underline = "double_accounting")), amount))
+snaps[[5]] <- budget
+```
+:::
+:::
+
+::: {.column width="40%" .budget-out}
+::: {.r-stack}
+::: {.fragment .fade-out fragment-index=1}
 ```{r}
 #| echo: false
-budget
+show_budget(snaps[[1]])
 ```
+:::
+
+::: {.fragment .fade-in-then-out fragment-index=1}
+```{r}
+#| echo: false
+show_budget(snaps[[2]])
+```
+:::
+
+::: {.fragment .fade-in-then-out fragment-index=2}
+```{r}
+#| echo: false
+show_budget(snaps[[3]])
+```
+:::
+
+::: {.fragment .fade-in-then-out fragment-index=3}
+```{r}
+#| echo: false
+show_budget(snaps[[4]])
+```
+:::
+
+::: {.fragment .fade-in fragment-index=4}
+```{r}
+#| echo: false
+show_budget(snaps[[5]])
+```
+:::
 :::
 :::
 :::
