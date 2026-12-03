@@ -31,10 +31,9 @@ knitr::knit_hooks$set(output = function(x, options) {
   paste0('\n```{=html}\n<pre class="ansi-out"><code>', html, "</code></pre>\n```\n")
 })
 
-# Sheet tabs along the bottom of section slides
+# Sheet tabs along the bottom of each slide
 tabs <- function(active, reveal = FALSE) {
-  sheets <- c("mixcel", "stylish", "construct", "compute", "notes", "dplyr")
-  sheets <- c(sheets, if (reveal) "print" else "?")
+  sheets <- c("mixcel", "stylish", if (reveal) "print" else "?")
   html <- vapply(sheets, function(s) {
     cls <- c(if (s == active) "active", if (s == "?") "mystery")
     sprintf('<span class="%s">%s</span>', paste(cls, collapse = " "), s)
@@ -59,514 +58,66 @@ tabs <- function(active, reveal = FALSE) {
 
 :::
 
-<!-- Sheet 1: mixcel ------------------------------------------------------ -->
-
-## {.section-slide background-image="img/grid.svg" background-size="120px 36px" background-repeat="repeat"}
-
-::: {.section-title}
-[Sheet 1 · mixcel]{.kicker}
-
-[Where data actually lives]{.section-heading}
-
-Spreadsheets hold more than values.
-:::
-
-`r tabs("mixcel")`
-
 ## A cell is more than a value
 
 ::: {.cell-anatomy}
 - value: `99`
-- `font`: bold, Calibri, 11pt
+- `font`: bold, Calibri
 - `cell$fill`: yellow
 
 [99.0]{.xl-cell}
 
 - `cell$border`: double bottom
 - `note`: "Sensor fault?"
-- `other`: locked, merged, ...
+- `other`: locked, ...
 :::
 
-::: {.fragment .note-line}
-Someone made that cell yellow **for a reason**. Read it as a plain number and the reason is lost.
-:::
-
-## mixcel: bring the worksheet into R
-
-::: {.columns}
-::: {.column width="55%"}
-```{r}
-#| eval: false
-library(mixcel)
-df <- read_mixcel(
-  mixcel_example("clippy.xlsx")
-)
-cell_value(df$value)
-cell_style(df$value)
-```
-:::
-
-::: {.column width="45%"}
-- Reads `.xls` and `.xlsx` like readxl, but **never coerces** a cell to its column's type
-- Each cell keeps its **value, type and formatting**
-- Started at the OceaniaR 2026 hackathon
-:::
-:::
-
-## {.center}
-
-::: {.question}
-mixcel brings the **worksheet** into R.
+::: {.question style="font-size:1.1em; margin-top:1.2em;"}
+**mixcel** brings the *worksheet* into R.
 
 ::: {.fragment}
-[What if we brought **Excel** into R?]{.green}
-:::
-
-::: {.fragment .small .muted}
-Not the file, the idea: any value can carry a font, a fill, a border and a note.
+[What if we brought *Excel* into R?]{.green}
 :::
 :::
 
-<!-- Sheet 2: stylish ----------------------------------------------------- -->
+`r tabs("mixcel")`
 
-## {.section-slide background-image="img/grid.svg" background-size="120px 36px" background-repeat="repeat"}
+## stylish: styles on any vector
 
-::: {.section-title}
-[Sheet 2 · stylish]{.kicker}
-
-[Branching out]{.section-heading}
-
-Cell styles, without the spreadsheet.
-:::
-
-`r tabs("stylish")`
-
-## stylish branched off mixcel
-
-::: {.branch-diagram}
-```{=html}
-<svg viewBox="0 0 1100 250" role="img" aria-label="stylish branches off mixcel">
-  <style>
-    .b-label { font: 600 22px 'IBM Plex Sans', sans-serif; }
-    .b-note { font: 17px 'IBM Plex Sans', sans-serif; fill: #5c6670; }
-  </style>
-  <line x1="40" y1="70" x2="1060" y2="70" stroke="#5c6670" stroke-width="5"/>
-  <path d="M330 70 C 420 70, 420 180, 510 180 L 1060 180" stroke="#1e6b45" stroke-width="5" fill="none"/>
-  <circle cx="90" cy="70" r="12" fill="#fff" stroke="#5c6670" stroke-width="4"/>
-  <circle cx="330" cy="70" r="12" fill="#fff" stroke="#5c6670" stroke-width="4"/>
-  <circle cx="650" cy="70" r="12" fill="#fff" stroke="#5c6670" stroke-width="4"/>
-  <circle cx="920" cy="70" r="12" fill="#fff" stroke="#5c6670" stroke-width="4"/>
-  <circle cx="560" cy="180" r="12" fill="#fff" stroke="#1e6b45" stroke-width="4"/>
-  <circle cx="760" cy="180" r="12" fill="#fff" stroke="#1e6b45" stroke-width="4"/>
-  <circle cx="960" cy="180" r="12" fill="#fff" stroke="#1e6b45" stroke-width="4"/>
-  <text x="40" y="38" class="b-label" fill="#5c6670">mixcel</text>
-  <text x="90" y="105" class="b-note" text-anchor="middle">hackathon</text>
-  <text x="330" y="105" class="b-note" text-anchor="middle">cell styles</text>
-  <text x="650" y="105" class="b-note" text-anchor="middle">read .xls / .xlsx</text>
-  <text x="920" y="105" class="b-note" text-anchor="middle">vecvec cells</text>
-  <text x="1060" y="160" class="b-label" fill="#1e6b45" text-anchor="end">stylish</text>
-  <text x="560" y="215" class="b-note" text-anchor="middle">any vector</text>
-  <text x="760" y="215" class="b-note" text-anchor="middle">S7</text>
-  <text x="960" y="215" class="b-note" text-anchor="middle">notes &amp; threads</text>
-</svg>
-```
-:::
-
-::: {.columns .small}
-::: {.column width="50%"}
-**mixcel**: Excel files in, every cell kept as it was, styles read from the file.
-:::
-::: {.column width="50%"}
-**stylish**: any vector, no Excel needed. A standalone package for styles you set yourself.
-:::
-:::
-
-## The design: wrap the data
-
-- **The whole column is stylish.** Subset it, combine it, use it in dplyr.
-- **Built on S7.** Multiple dispatch decides how styles combine: styled × styled, styled × plain, plain × styled.
-- **The data keeps its own classes**: `c("stylish", <data's classes>, "S7_object")`, so `x + 1`, `mean(x)` and `lm()` just work.
-- **Four parts**, each an S7 property:
-
-| `font` | `cell` | `note` | `other` |
-|:--|:--|:--|:--|
-| family, size, bold, italic, underline, strike, colour | fill, alignment, borders per side | a note or a thread per element | anything else (e.g. `locked`) |
-
-<!-- Sheet 3: construct --------------------------------------------------- -->
-
-## {.section-slide background-image="img/grid.svg" background-size="120px 36px" background-repeat="repeat"}
-
-::: {.section-title}
-[Sheet 3 · construct]{.kicker}
-
-[Making a styled vector]{.section-heading}
-
-One constructor, four parts.
-:::
-
-`r tabs("construct")`
-
-## `new_style()` wraps any vector
-
+::: {.columns}
+::: {.column width="58%"}
 ```{r}
 #| label: new-style
 x <- new_style(
   c(12.1, 13.4, 99),
-  font = list(family = "Calibri", bold = c(FALSE, FALSE, TRUE)),
+  font = list(bold = c(FALSE, FALSE, TRUE)),
   cell = list(fill = c(NA, NA, "yellow")),
   note = c(NA, NA, "Sensor fault?")
 )
-```
-
-- Each style is **length 1** (recycled) or **one per element**, with `NA` for unset
-- Styles are grouped: part → group → property, e.g. `cell$border$left$style`
-
-::: {.fragment .muted .small}
-We'll look at `x` later. Promise.
-:::
-
-## What's inside?
-
-::: {.columns}
-::: {.column width="50%"}
-```{r}
-x$font$bold
-x$cell$fill
-x$font$family
-```
-:::
-::: {.column width="50%"}
-```{r}
-x$note
-names(style(x))
-```
-:::
-:::
-
-::: {.small}
-`$` reads (and writes) styles. Colours are stored as `"#RRGGBB"`, and every property is stored in full.
-:::
-
-## The style hierarchy
-
-| Part | Style | Values |
-|:--|:--|:--|
-| `font` | `family`, `size` | `"Calibri"`, size in points |
-| | `bold`, `italic`, `strike` | `TRUE` or `FALSE` |
-| | `underline` | `"single"`, `"double"`, `"single_accounting"`, `"double_accounting"` |
-| | `vert_align`, `color` | `"superscript"`, ...; a colour |
-| `cell` | `fill` | a colour |
-| `cell$align` | `horizontal`, `vertical` | `"left"`, `"center"`, `"fill"`, `"distributed"`, ... |
-| `cell$border` | `left`, `right`, `top`, `bottom` | each a `style` (`"thin"`, `"double"`, ...) and a `color` |
-| `note` | | a string or a thread per element |
-| `other` | | anything else, e.g. `locked`, not validated |
-
-## Validated as you go
-
-```{r}
-#| label: borders
-b <- new_style(
-  c(5, 3, 8),
-  cell = list(border = list(style = "thin", bottom = list(style = "double")))
-)
-b$cell$border$left$style
-b$cell$border$bottom$style
-```
-
-::: {.fragment}
-```{r}
-#| error: true
-new_style(1:3, font = list(color = "not a colour"))
-new_style(1:3, font = list(bold = c(TRUE, FALSE)))
-```
-:::
-
-## Changing styles
-
-::: {.columns}
-::: {.column width="50%"}
-```{r}
-y <- new_style(1:3)
-y$cell$fill <- c("red", NA, NA)
-y$font$bold <- TRUE
-y$cell$fill
-```
-:::
-::: {.column width="50%"}
-```{r}
-# change some, keep the rest
-y2 <- add_style(
-  y, font = list(italic = TRUE)
-)
-y2$font$bold
-y2$font$italic
-```
-:::
-:::
-
-::: {.small}
-`new_style()` replaces every style; `add_style()` changes only the ones you give it.
-:::
-
-## Any vector, keeping its behaviour
-
-```{r}
-#| label: other-types
-d <- new_style(as.Date("2026-12-03") + 0:1, cell = list(fill = "lightblue"))
-class(d)
-months(d)
-
-f <- new_style(factor(c("low", "high")), font = list(italic = TRUE))
-levels(f)
-
-w <- new_style(1:3, other = list(locked = c(TRUE, TRUE, FALSE)))
-w$other$locked
-```
-
-<!-- Sheet 4: compute ----------------------------------------------------- -->
-
-## {.section-slide background-image="img/grid.svg" background-size="120px 36px" background-repeat="repeat"}
-
-::: {.section-title}
-[Sheet 4 · compute]{.kicker}
-
-[It's still your data]{.section-heading}
-
-Arithmetic, summaries and models, with the styles along for the ride.
-:::
-
-`r tabs("compute")`
-
-## Compute like the data
-
-::: {.columns}
-::: {.column width="50%"}
-```{r}
 mean(x)
-range(x)
-x > 50
-```
-:::
-::: {.column width="50%"}
-```{r}
-fit <- lm(x ~ seq_along(x))
-coef(fit)
-```
-:::
-:::
-
-::: {.small}
-Summaries return plain values. Comparisons and logical operators return plain values too: they are questions about the data.
-:::
-
-## Combining styles: keep what matches
-
-::: {.r-hstack style="justify-content:flex-start; font-size:0.9em; margin: 0.6em 0 0.8em;"}
-[1]{.chip style="color:#d12b2b; font-weight:700;"}
-[+]{.eq}
-[1]{.chip style="color:#d12b2b; font-style:italic;"}
-[=]{.eq}
-[2]{.chip style="color:#d12b2b;"}
-:::
-
-```{r}
-#| label: combine
-red_bold <- new_style(1:2, font = list(color = "red", bold = TRUE))
-red_italic <- new_style(1:2, font = list(color = "red", italic = TRUE))
-
-style(red_bold + red_italic)$font[c("color", "bold", "italic")] |> str()
-style(red_bold + 1)$font$bold
-```
-
-## Styles follow the elements
-
-```{r}
-#| label: follow
 x$cell$fill
-style(x[c(3, 1)])$cell$fill
-style(c(x, new_style(7, cell = list(fill = "red"))))$cell$fill
-style(rev(x))$font$bold
 ```
-
-::: {.small}
-Subsetting, `c()`, `rep()`, `rev()` and `unique()` keep each value's styles. `[<-` with a styled value copies its styles.
+:::
+::: {.column width="42%" .small}
+- Branched off mixcel: **no spreadsheet needed**
+- Built on **S7**, wrapping the data
+- **Computes like the data**: `mean()`, `lm()`, dplyr
+- Styles **follow each value** through subsetting, `c()` and `arrange()`
+- When values combine, **matching styles are kept**
+:::
 :::
 
-## Your own rules, with S7
-
-`combine_styles()` is an S7 generic that dispatches on **both** operands.
-
-```{r}
-#| label: extend
-library(S7)
-tagged <- new_class("tagged", parent = stylish)
-
-method(combine_styles, list(tagged, tagged)) <- function(x, y, ...) {
-  s <- style(x)
-  s$other$op <- rep("computed", length(unstyle(x)))
-  s
-}
-
-t1 <- tagged(c(1, 2), font = list(bold = TRUE))
-style(t1 + t1)$other$op
-```
-
-::: {.small .muted}
-Idea: a conditional-formatting subclass, where arithmetic updates a colour scale instead of dropping the fill.
-:::
-
-<!-- Sheet 5: notes ------------------------------------------------------- -->
-
-## {.section-slide background-image="img/grid.svg" background-size="120px 36px" background-repeat="repeat"}
-
-::: {.section-title}
-[Sheet 5 · notes]{.kicker}
-
-[Notes and threads]{.section-heading}
-
-The comment from someone who left in 2019, kept with its value.
-:::
-
-`r tabs("notes")`
-
-## A note per element, in any form
-
-```{r}
-#| label: notes
-v <- new_style(
-  1:3,
-  note = list(
-    NULL,
-    "Estimated",
-    data.frame(
-      author = c("Ada", "Grace"),
-      text = c("Is this right?", "Yes, checked."),
-      time = as.POSIXct(c("2026-12-01 09:00", "2026-12-01 10:30"), tz = "UTC")
-    )
-  )
-)
-style(v)$note[[3]]
-```
-
-::: {.small}
-No note, a single string, or a thread with `author`, `text` and `time`. All stored as threads.
-:::
-
-## Reply to a note
-
-```{r}
-#| label: reply
-v <- reply(v, 2, "Who estimated it?", author = "Ada",
-           time = as.POSIXct("2026-12-01 11:00", tz = "UTC"))
-style(v)$note[[2]]
-```
-
-::: {.small}
-`reply()` starts a thread where there is none, and turns a single note into a thread.
-:::
-
-<!-- Sheet 6: dplyr ------------------------------------------------------- -->
-
-## {.section-slide background-image="img/grid.svg" background-size="120px 36px" background-repeat="repeat"}
-
-::: {.section-title}
-[Sheet 6 · dplyr]{.kicker}
-
-[Styled columns]{.section-heading}
-
-Styles travel with their rows.
-:::
-
-`r tabs("dplyr")`
-
-## Verbs keep each value's style
-
-```{r}
-#| label: df
-df <- tibble(
-  id = 1:4,
-  value = new_style(
-    c(1.5, 2, 3.2, 4),
-    cell = list(fill = c("tomato", NA, "lightblue", NA)),
-    note = c("low", NA, NA, "high")
-  )
-)
-big <- df |> filter(value > 2) |> arrange(desc(value))
-big$id
-big$value$cell$fill
-```
-
-::: {.small}
-Equality, ordering and grouping use the data alone, so styles never split a group or change a sort.
-:::
-
-## Conditional styling
-
-```{r}
-#| label: case-when
-temps <- tibble(
-  city = c("Hobart", "Melbourne", "Sydney", "Darwin"),
-  max_temp = c(8.5, 17.2, 24.9, 33.1)
-) |>
-  mutate(max_temp = case_when(
-    max_temp < 10 ~ add_style(max_temp, cell = list(fill = "lightblue")),
-    max_temp > 30 ~ add_style(max_temp, cell = list(fill = "tomato"), font = list(bold = TRUE)),
-    .default = max_temp
-  ))
-temps$max_temp$cell$fill
-```
-
-::: {.small}
-`add_style()` turns a plain column into a styled one. Use `if_else()` or `case_when()`: base `ifelse()` drops the styles.
-:::
-
-## Filter by style
-
-```{r}
-#| label: filter-style
-df <- df |>
-  mutate(value = if_else(value > 2, add_style(value, font = list(bold = TRUE)), value))
-
-df |> filter(value$font$bold) |> pull(id)
-df |> filter(!value$font$bold %in% TRUE) |> pull(id)
-```
-
-::: {.small}
-Unset styles are `NA`, so use `%in%` to keep them.
-:::
-
-<!-- The reveal ------------------------------------------------------------ -->
+`r tabs("stylish")`
 
 ## {}
 
-`r tabs("?")`
-
 ::: {.question}
-Six sheets in, and we haven't **looked** at a single styled vector.
+We haven't **looked** at `x` yet.
 
 ::: {.fragment}
 [What happens when you type `x`?]{.green}
 :::
 :::
-
-## {.section-slide background-image="img/grid.svg" background-size="120px 36px" background-repeat="repeat"}
-
-::: {.section-title}
-[Sheet 7 · print]{.kicker}
-
-[Bringing the aesthetics to the console]{.section-heading}
-
-Styles you can see.
-:::
-
-`r tabs("print", reveal = TRUE)`
-
-## `x`
-
-```{r}
-#| eval: false
-x
-```
 
 ::: {.fragment .big-out}
 ```{r}
@@ -575,59 +126,7 @@ x
 ```
 :::
 
-::: {.fragment .small}
-Bold, fill and a note marker `*`, with the notes listed below.
-:::
-
-## Colours, fills, underlines
-
-```{r}
-#| label: print-styles
-#| output: false
-p <- new_style(
-  c(1250.5, -80, 99.95),
-  font = list(underline = c("double_accounting", NA, "single"), color = c(NA, "red", NA)),
-  cell = list(fill = c(NA, NA, "yellow")),
-  note = c(NA, "Refund", NA)
-)
-```
-
-::: {.big-out}
-```{r}
-p
-```
-:::
-
-## Notes print too
-
-::: {.big-out}
-```{r}
-v
-```
-:::
-
-::: {.small}
-Elements with a note are marked with `*`. A thread shows its first post and how many replies follow.
-:::
-
-## Styled columns in a tibble
-
-::: {.columns}
-::: {.column width="50%" .mid-out}
-```{r}
-temps
-```
-:::
-::: {.column width="50%" .mid-out}
-```{r}
-df |> arrange(desc(value))
-```
-:::
-:::
-
-::: {.small}
-The column type is marked with `~`. Values keep pillar's formatting (decimal alignment, significant digits), with the styles on top.
-:::
+`r tabs("?")`
 
 ## A spreadsheet in your console
 
@@ -667,57 +166,7 @@ budget
 :::
 :::
 
-## What gets drawn, and what doesn't
-
-Printing shows what **draws attention** to a value.
-
-| Style | Printed as |
-|:--|:--|
-| `font$color`, `bold`, `italic`, `strike` | as set |
-| `font$underline` | `single`, `double` under the value; accounting underlines span the cell |
-| `cell$fill` | the background of the whole cell |
-| `cell$align$horizontal` | padding (`"fill"` repeats the value) |
-| `note` | a `*` after the value, and the notes below |
-| `cell$border` | **not drawn**: borders are layout, and a bottom border would look like an underline |
-| `font$family`, `size`, `vert_align` | not drawn: one console line can't show them |
-
-::: {.small .muted}
-Everything that isn't drawn is still kept, for other outputs (such as a spreadsheet) to use.
-:::
-
-## How it's drawn
-
-- **cli builds and measures the styled text.** vctrs and pillar already need cli, so it adds no dependency.
-- **Tibble columns use the data's own pillar shaft**, with the styles applied to each padded cell.
-- **Only SGR codes that fansi understands**, so pkgdown sites render them as HTML.
-
-::: {.fragment .note-line}
-These slides use the same trick: the output above is console output, turned into HTML by `fansi::sgr_to_html()`.
-:::
-
-<!-- Wrap up -------------------------------------------------------------- -->
-
-## Wrapping up
-
-::: {.columns}
-::: {.column width="55%"}
-- **mixcel** brings the worksheet into R
-- **stylish** brings the spreadsheet's *ideas* into R: a font, fill, border and note on any value
-- Styled vectors still **compute like their data**, and keep their styles through subsetting, `c()` and dplyr
-- And they **look** like it in the console
-:::
-::: {.column width="45%"}
-```{r}
-#| eval: false
-# install.packages("pak")
-pak::pak("KrisanatA/stylish")
-```
-
-[krisanata.github.io/stylish](https://krisanata.github.io/stylish/)
-
-[github.com/KrisanatA/stylish](https://github.com/KrisanatA/stylish)
-:::
-:::
+`r tabs("print", reveal = TRUE)`
 
 ## {background-image="img/grid.svg" background-size="120px 36px" background-repeat="repeat"}
 
@@ -731,6 +180,6 @@ pak::pak("KrisanatA/stylish")
 
 [[krisanata.github.io/stylish](https://krisanata.github.io/stylish/)]{.subtitle}
 
-[Krisanat Anukarnsakulchularp · Mitchell O'Hara-Wild]{.authors}
+[`pak::pak("KrisanatA/stylish")`]{.authors}
 
 :::
