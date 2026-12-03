@@ -87,7 +87,7 @@ Spreadsheets hold more than values.
 - `other`: locked, merged, ...
 :::
 
-::: {.fragment .callout}
+::: {.fragment .note-line}
 Someone made that cell yellow **for a reason**. Read it as a plain number and the reason is lost.
 :::
 
@@ -413,4 +413,324 @@ style(t1 + t1)$other$op
 
 ::: {.small .muted}
 Idea: a conditional-formatting subclass, where arithmetic updates a colour scale instead of dropping the fill.
+:::
+
+<!-- Sheet 5: notes ------------------------------------------------------- -->
+
+## {.section-slide background-image="img/grid.svg" background-size="120px 36px" background-repeat="repeat"}
+
+::: {.section-title}
+[Sheet 5 · notes]{.kicker}
+
+[Notes and threads]{.section-heading}
+
+The comment from someone who left in 2019, kept with its value.
+:::
+
+`r tabs("notes")`
+
+## A note per element, in any form
+
+```{r}
+#| label: notes
+v <- new_style(
+  1:3,
+  note = list(
+    NULL,
+    "Estimated",
+    data.frame(
+      author = c("Ada", "Grace"),
+      text = c("Is this right?", "Yes, checked."),
+      time = as.POSIXct(c("2026-12-01 09:00", "2026-12-01 10:30"), tz = "UTC")
+    )
+  )
+)
+style(v)$note[[3]]
+```
+
+::: {.small}
+No note, a single string, or a thread with `author`, `text` and `time`. All stored as threads.
+:::
+
+## Reply to a note
+
+```{r}
+#| label: reply
+v <- reply(v, 2, "Who estimated it?", author = "Ada",
+           time = as.POSIXct("2026-12-01 11:00", tz = "UTC"))
+style(v)$note[[2]]
+```
+
+::: {.small}
+`reply()` starts a thread where there is none, and turns a single note into a thread.
+:::
+
+<!-- Sheet 6: dplyr ------------------------------------------------------- -->
+
+## {.section-slide background-image="img/grid.svg" background-size="120px 36px" background-repeat="repeat"}
+
+::: {.section-title}
+[Sheet 6 · dplyr]{.kicker}
+
+[Styled columns]{.section-heading}
+
+Styles travel with their rows.
+:::
+
+`r tabs("dplyr")`
+
+## Verbs keep each value's style
+
+```{r}
+#| label: df
+df <- tibble(
+  id = 1:4,
+  value = new_style(
+    c(1.5, 2, 3.2, 4),
+    cell = list(fill = c("tomato", NA, "lightblue", NA)),
+    note = c("low", NA, NA, "high")
+  )
+)
+big <- df |> filter(value > 2) |> arrange(desc(value))
+big$id
+big$value$cell$fill
+```
+
+::: {.small}
+Equality, ordering and grouping use the data alone, so styles never split a group or change a sort.
+:::
+
+## Conditional styling
+
+```{r}
+#| label: case-when
+temps <- tibble(
+  city = c("Hobart", "Melbourne", "Sydney", "Darwin"),
+  max_temp = c(8.5, 17.2, 24.9, 33.1)
+) |>
+  mutate(max_temp = case_when(
+    max_temp < 10 ~ add_style(max_temp, cell = list(fill = "lightblue")),
+    max_temp > 30 ~ add_style(max_temp, cell = list(fill = "tomato"), font = list(bold = TRUE)),
+    .default = max_temp
+  ))
+temps$max_temp$cell$fill
+```
+
+::: {.small}
+`add_style()` turns a plain column into a styled one. Use `if_else()` or `case_when()`: base `ifelse()` drops the styles.
+:::
+
+## Filter by style
+
+```{r}
+#| label: filter-style
+df <- df |>
+  mutate(value = if_else(value > 2, add_style(value, font = list(bold = TRUE)), value))
+
+df |> filter(value$font$bold) |> pull(id)
+df |> filter(!value$font$bold %in% TRUE) |> pull(id)
+```
+
+::: {.small}
+Unset styles are `NA`, so use `%in%` to keep them.
+:::
+
+<!-- The reveal ------------------------------------------------------------ -->
+
+## {}
+
+`r tabs("?")`
+
+::: {.question}
+Six sheets in, and we haven't **looked** at a single styled vector.
+
+::: {.fragment}
+[What happens when you type `x`?]{.green}
+:::
+:::
+
+## {.section-slide background-image="img/grid.svg" background-size="120px 36px" background-repeat="repeat"}
+
+::: {.section-title}
+[Sheet 7 · print]{.kicker}
+
+[Bringing the aesthetics to the console]{.section-heading}
+
+Styles you can see.
+:::
+
+`r tabs("print", reveal = TRUE)`
+
+## `x`
+
+```{r}
+#| eval: false
+x
+```
+
+::: {.fragment .big-out}
+```{r}
+#| echo: false
+x
+```
+:::
+
+::: {.fragment .small}
+Bold, fill and a note marker `*`, with the notes listed below.
+:::
+
+## Colours, fills, underlines
+
+```{r}
+#| label: print-styles
+#| output: false
+p <- new_style(
+  c(1250.5, -80, 99.95),
+  font = list(underline = c("double_accounting", NA, "single"), color = c(NA, "red", NA)),
+  cell = list(fill = c(NA, NA, "yellow")),
+  note = c(NA, "Refund", NA)
+)
+```
+
+::: {.big-out}
+```{r}
+p
+```
+:::
+
+## Notes print too
+
+::: {.big-out}
+```{r}
+v
+```
+:::
+
+::: {.small}
+Elements with a note are marked with `*`. A thread shows its first post and how many replies follow.
+:::
+
+## Styled columns in a tibble
+
+::: {.columns}
+::: {.column width="50%" .mid-out}
+```{r}
+temps
+```
+:::
+::: {.column width="50%" .mid-out}
+```{r}
+df |> arrange(desc(value))
+```
+:::
+:::
+
+::: {.small}
+The column type is marked with `~`. Values keep pillar's formatting (decimal alignment, significant digits), with the styles on top.
+:::
+
+## A spreadsheet in your console
+
+::: {.columns}
+::: {.column width="58%" .smaller-code}
+```{r}
+#| label: budget
+#| output: false
+budget <- tibble(
+  item = new_style(
+    c("Rent", "Groceries", "Coffee",
+      "Refund", "Total"),
+    font = list(bold = c(rep(FALSE, 4), TRUE))
+  ),
+  amount = c(1800, 420, 96, -80, 2236)
+) |>
+  mutate(amount = case_when(
+    amount < 0 ~ add_style(amount,
+      font = list(color = "red")),
+    item == "Total" ~ add_style(amount,
+      font = list(bold = TRUE,
+                  underline = "double_accounting")),
+    item == "Coffee" ~ add_style(amount,
+      cell = list(fill = "#FFE699"),
+      note = "Too much?"),
+    .default = amount
+  ))
+```
+:::
+::: {.column width="42%"}
+::: {.fragment .big-out}
+```{r}
+#| echo: false
+budget
+```
+:::
+:::
+:::
+
+## What gets drawn, and what doesn't
+
+Printing shows what **draws attention** to a value.
+
+| Style | Printed as |
+|:--|:--|
+| `font$color`, `bold`, `italic`, `strike` | as set |
+| `font$underline` | `single`, `double` under the value; accounting underlines span the cell |
+| `cell$fill` | the background of the whole cell |
+| `cell$align$horizontal` | padding (`"fill"` repeats the value) |
+| `note` | a `*` after the value, and the notes below |
+| `cell$border` | **not drawn**: borders are layout, and a bottom border would look like an underline |
+| `font$family`, `size`, `vert_align` | not drawn: one console line can't show them |
+
+::: {.small .muted}
+Everything that isn't drawn is still kept, for other outputs (such as a spreadsheet) to use.
+:::
+
+## How it's drawn
+
+- **cli builds and measures the styled text.** vctrs and pillar already need cli, so it adds no dependency.
+- **Tibble columns use the data's own pillar shaft**, with the styles applied to each padded cell.
+- **Only SGR codes that fansi understands**, so pkgdown sites render them as HTML.
+
+::: {.fragment .note-line}
+These slides use the same trick: the output above is console output, turned into HTML by `fansi::sgr_to_html()`.
+:::
+
+<!-- Wrap up -------------------------------------------------------------- -->
+
+## Wrapping up
+
+::: {.columns}
+::: {.column width="55%"}
+- **mixcel** brings the worksheet into R
+- **stylish** brings the spreadsheet's *ideas* into R: a font, fill, border and note on any value
+- Styled vectors still **compute like their data**, and keep their styles through subsetting, `c()` and dplyr
+- And they **look** like it in the console
+:::
+::: {.column width="45%"}
+```{r}
+#| eval: false
+# install.packages("pak")
+pak::pak("KrisanatA/stylish")
+```
+
+[krisanata.github.io/stylish](https://krisanata.github.io/stylish/)
+
+[github.com/KrisanatA/stylish](https://github.com/KrisanatA/stylish)
+:::
+:::
+
+## {background-image="img/grid.svg" background-size="120px 36px" background-repeat="repeat"}
+
+::: {.title-sheet}
+
+::: {.formula-bar}
+[A1]{.ref}[fx]{.fx}[=thanks()]{.formula}
+:::
+
+[Thank you]{.title-text}
+
+[[krisanata.github.io/stylish](https://krisanata.github.io/stylish/)]{.subtitle}
+
+[Krisanat Anukarnsakulchularp · Mitchell O'Hara-Wild]{.authors}
+
 :::
