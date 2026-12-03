@@ -1,0 +1,237 @@
+/*-- scss:defaults --*/
+
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Sans:wght@400;600;700&display=swap');
+
+$sheet-green: #1e6b45;
+$sheet-green-light: #e3f1e8;
+$grid: #d9dde1;
+$ink: #1f2328;
+$muted: #5c6670;
+
+$body-bg: #ffffff;
+$body-color: $ink;
+$link-color: $sheet-green;
+$font-family-sans-serif: "IBM Plex Sans", "Helvetica Neue", Arial, sans-serif;
+$font-family-monospace: "IBM Plex Mono", Menlo, Consolas, monospace;
+$presentation-font-size-root: 34px;
+$presentation-heading-color: $ink;
+$presentation-heading-font-weight: 700;
+$presentation-h2-font-size: 1.45em;
+$code-block-bg: #f6f8f7;
+$code-block-border-color: $grid;
+$code-block-font-size: 0.62em;
+$code-color: $sheet-green;
+
+/*-- scss:rules --*/
+
+.reveal .slides section h2 {
+  letter-spacing: -0.01em;
+}
+
+.reveal .muted { color: $muted; }
+.reveal .green { color: $sheet-green; }
+.reveal .small { font-size: 0.7em; }
+.reveal .smaller-code pre code { font-size: 0.85em; }
+
+/* Code output, including the ANSI colours turned into HTML */
+.reveal pre.ansi-out {
+  margin: 0.4em 0 0.8em;
+  padding: 0.6em 0.9em;
+  background: #ffffff;
+  border: 1px solid $grid;
+  border-left: 4px solid $sheet-green;
+  border-radius: 3px;
+  box-shadow: none;
+  width: 100%;
+  font-size: 0.62em;
+  line-height: 1.35;
+}
+.reveal pre.ansi-out code {
+  font-family: $font-family-monospace;
+  white-space: pre;
+  max-height: none;
+  padding: 0;
+  overflow: visible;
+}
+.reveal .big-out pre.ansi-out { font-size: 0.95em; padding: 0.8em 1.2em; }
+.reveal .mid-out pre.ansi-out { font-size: 0.78em; }
+
+/* Spreadsheet grid backdrop for title and section slides */
+.reveal .slide-background.sheet-bg {
+  background-color: #fbfcfb;
+  background-image:
+    linear-gradient(to right, $grid 1px, transparent 1px),
+    linear-gradient(to bottom, $grid 1px, transparent 1px);
+  background-size: 120px 36px;
+}
+
+/* Formula bar */
+.formula-bar {
+  display: flex;
+  align-items: stretch;
+  border: 1px solid #b8bfc6;
+  background: #fff;
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 0.6em;
+  margin: 0 auto 0.8em;
+  max-width: 900px;
+  text-align: left;
+}
+.formula-bar .ref {
+  padding: 0.25em 0.8em;
+  border-right: 1px solid #b8bfc6;
+  color: $muted;
+  min-width: 3.5em;
+}
+.formula-bar .fx {
+  padding: 0.25em 0.6em;
+  border-right: 1px solid #b8bfc6;
+  font-style: italic;
+  color: $muted;
+}
+.formula-bar .formula { padding: 0.25em 0.8em; color: $ink; }
+
+/* Title slide */
+.reveal .title-sheet {
+  text-align: center;
+}
+.reveal .title-sheet .title-text {
+  display: block;
+  font-weight: 700;
+  font-size: 2.6em;
+  margin: 0.1em 0 0.15em;
+  color: $sheet-green;
+  letter-spacing: -0.02em;
+}
+.reveal .title-sheet .subtitle {
+  display: block;
+  font-size: 1em;
+  color: $ink;
+  margin-bottom: 1.4em;
+}
+.reveal .title-sheet .authors {
+  font-size: 0.7em;
+  color: $muted;
+}
+
+/* Sheet tabs, used on section slides */
+.sheet-tabs {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -18px;
+  display: flex;
+  gap: 2px;
+  font-size: 0.5em;
+  border-top: 1px solid #b8bfc6;
+  padding-left: 2.2em;
+}
+.sheet-tabs span {
+  padding: 0.2em 1.1em 0.3em;
+  background: #eef0f1;
+  color: $muted;
+  border: 1px solid #c9ced3;
+  border-top: none;
+  border-radius: 0 0 4px 4px;
+}
+.sheet-tabs span.active {
+  background: #fff;
+  color: $sheet-green;
+  font-weight: 600;
+  border-bottom: 3px solid $sheet-green;
+}
+.sheet-tabs span.mystery {
+  font-style: italic;
+}
+
+.reveal .section-title {
+  text-align: left;
+  padding-top: 1.6em;
+}
+.reveal .section-title .kicker {
+  font-family: "IBM Plex Mono", monospace;
+  color: $sheet-green;
+  font-size: 0.7em;
+}
+.reveal .section-title .section-heading {
+  display: block;
+  font-weight: 700;
+  line-height: 1.1;
+  color: $ink;
+  font-size: 2.1em;
+  margin-top: 0.2em;
+}
+.reveal .section-title p:last-child {
+  font-size: 0.9em;
+  color: $muted;
+  max-width: 80%;
+}
+
+/* A drawn spreadsheet cell, with its parts */
+.cell-anatomy {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 1.2em;
+  margin-top: 2.2em;
+}
+.cell-anatomy p { margin: 0; text-align: center; }
+.cell-anatomy .xl-cell {
+  display: inline-block;
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 1.6em;
+  font-weight: 700;
+  padding: 0.4em 1.2em;
+  background: #ffff00;
+  border: 2px solid #333;
+  border-bottom: 5px double #333;
+  position: relative;
+  text-align: right;
+  min-width: 4em;
+}
+.cell-anatomy .xl-cell::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 0;
+  border-left: 14px solid transparent;
+  border-top: 14px solid #d12b2b;
+}
+.cell-anatomy ul {
+  list-style: none;
+  margin: 0;
+  font-size: 0.68em;
+}
+.cell-anatomy ul li { margin: 0.35em 0; }
+.cell-anatomy ul:first-child { text-align: right; }
+.cell-anatomy code { font-weight: 600; }
+
+/* Little inline "cells" for showing the combine rule */
+.reveal .chip {
+  display: inline-block;
+  font-family: "IBM Plex Mono", monospace;
+  border: 1px solid #b8bfc6;
+  padding: 0.05em 0.6em;
+  margin: 0 0.1em;
+  background: #fff;
+}
+.reveal .eq { font-size: 1.2em; margin: 0 0.3em; color: $muted; }
+
+/* The branch diagram */
+.branch-diagram svg { width: 100%; height: auto; }
+
+/* Big question slides */
+.reveal .question {
+  text-align: center;
+  font-size: 1.6em;
+  line-height: 1.25;
+  font-weight: 600;
+  margin-top: 1.5em;
+}
+.reveal .question .muted { font-weight: 400; }
+
+.reveal table { font-size: 0.6em; }
+.reveal table th { color: $sheet-green; }
+.reveal table code { font-size: 0.95em; }
+
+.reveal .callout { font-size: 0.75em; }

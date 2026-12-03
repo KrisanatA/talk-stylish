@@ -1,0 +1,193 @@
+---
+pagetitle: "stylish: what if Excel lived in R?"
+author:
+  - Krisanat Anukarnsakulchularp
+  - Mitchell O'Hara-Wild
+format:
+  revealjs:
+    theme: [default, styles.scss]
+    slide-number: c/t
+    hash: true
+    transition: fade
+    transition-speed: fast
+    code-line-numbers: false
+    highlight-style: github
+    width: 1280
+    height: 720
+    margin: 0.06
+---
+
+```{r}
+#| label: setup
+#| include: false
+library(stylish)
+library(dplyr, warn.conflicts = FALSE)
+
+# Keep the colours in the knitted output, and turn them into HTML
+options(cli.num_colors = 256^3, width = 70, pillar.width = 70)
+knitr::opts_chunk$set(comment = "")
+knitr::knit_hooks$set(output = function(x, options) {
+  html <- fansi::sgr_to_html(fansi::html_esc(x), classes = FALSE)
+  paste0('\n```{=html}\n<pre class="ansi-out"><code>', html, "</code></pre>\n```\n")
+})
+
+# Sheet tabs along the bottom of section slides
+tabs <- function(active, reveal = FALSE) {
+  sheets <- c("mixcel", "stylish", "construct", "compute", "notes", "dplyr")
+  sheets <- c(sheets, if (reveal) "print" else "?")
+  html <- vapply(sheets, function(s) {
+    cls <- c(if (s == active) "active", if (s == "?") "mystery")
+    sprintf('<span class="%s">%s</span>', paste(cls, collapse = " "), s)
+  }, character(1))
+  paste0('<span class="sheet-tabs">', paste(html, collapse = ""), "</span>")
+}
+```
+
+## {background-image="img/grid.svg" background-size="120px 36px" background-repeat="repeat"}
+
+::: {.title-sheet}
+
+::: {.formula-bar}
+[A1]{.ref}[fx]{.fx}[=new_style(x, font, cell, note)]{.formula}
+:::
+
+[stylish]{.title-text}
+
+[What if Excel lived in R?]{.subtitle}
+
+[Krisanat Anukarnsakulchularp · Mitchell O'Hara-Wild]{.authors}
+
+:::
+
+<!-- Sheet 1: mixcel ------------------------------------------------------ -->
+
+## {.section-slide background-image="img/grid.svg" background-size="120px 36px" background-repeat="repeat"}
+
+::: {.section-title}
+[Sheet 1 · mixcel]{.kicker}
+
+[Where data actually lives]{.section-heading}
+
+Spreadsheets hold more than values.
+:::
+
+`r tabs("mixcel")`
+
+## A cell is more than a value
+
+::: {.cell-anatomy}
+- value: `99`
+- `font`: bold, Calibri, 11pt
+- `cell$fill`: yellow
+
+[99.0]{.xl-cell}
+
+- `cell$border`: double bottom
+- `note`: "Sensor fault?"
+- `other`: locked, merged, ...
+:::
+
+::: {.fragment .callout}
+Someone made that cell yellow **for a reason**. Read it as a plain number and the reason is lost.
+:::
+
+## mixcel: bring the worksheet into R
+
+::: {.columns}
+::: {.column width="55%"}
+```{r}
+#| eval: false
+library(mixcel)
+df <- read_mixcel(
+  mixcel_example("clippy.xlsx")
+)
+cell_value(df$value)
+cell_style(df$value)
+```
+:::
+
+::: {.column width="45%"}
+- Reads `.xls` and `.xlsx` like readxl, but **never coerces** a cell to its column's type
+- Each cell keeps its **value, type and formatting**
+- Started at the OceaniaR 2026 hackathon
+:::
+:::
+
+## {.center}
+
+::: {.question}
+mixcel brings the **worksheet** into R.
+
+::: {.fragment}
+[What if we brought **Excel** into R?]{.green}
+:::
+
+::: {.fragment .small .muted}
+Not the file, the idea: any value can carry a font, a fill, a border and a note.
+:::
+:::
+
+<!-- Sheet 2: stylish ----------------------------------------------------- -->
+
+## {.section-slide background-image="img/grid.svg" background-size="120px 36px" background-repeat="repeat"}
+
+::: {.section-title}
+[Sheet 2 · stylish]{.kicker}
+
+[Branching out]{.section-heading}
+
+Cell styles, without the spreadsheet.
+:::
+
+`r tabs("stylish")`
+
+## stylish branched off mixcel
+
+::: {.branch-diagram}
+```{=html}
+<svg viewBox="0 0 1100 250" role="img" aria-label="stylish branches off mixcel">
+  <style>
+    .b-label { font: 600 22px 'IBM Plex Sans', sans-serif; }
+    .b-note { font: 17px 'IBM Plex Sans', sans-serif; fill: #5c6670; }
+  </style>
+  <line x1="40" y1="70" x2="1060" y2="70" stroke="#5c6670" stroke-width="5"/>
+  <path d="M330 70 C 420 70, 420 180, 510 180 L 1060 180" stroke="#1e6b45" stroke-width="5" fill="none"/>
+  <circle cx="90" cy="70" r="12" fill="#fff" stroke="#5c6670" stroke-width="4"/>
+  <circle cx="330" cy="70" r="12" fill="#fff" stroke="#5c6670" stroke-width="4"/>
+  <circle cx="650" cy="70" r="12" fill="#fff" stroke="#5c6670" stroke-width="4"/>
+  <circle cx="920" cy="70" r="12" fill="#fff" stroke="#5c6670" stroke-width="4"/>
+  <circle cx="560" cy="180" r="12" fill="#fff" stroke="#1e6b45" stroke-width="4"/>
+  <circle cx="760" cy="180" r="12" fill="#fff" stroke="#1e6b45" stroke-width="4"/>
+  <circle cx="960" cy="180" r="12" fill="#fff" stroke="#1e6b45" stroke-width="4"/>
+  <text x="40" y="38" class="b-label" fill="#5c6670">mixcel</text>
+  <text x="90" y="105" class="b-note" text-anchor="middle">hackathon</text>
+  <text x="330" y="105" class="b-note" text-anchor="middle">cell styles</text>
+  <text x="650" y="105" class="b-note" text-anchor="middle">read .xls / .xlsx</text>
+  <text x="920" y="105" class="b-note" text-anchor="middle">vecvec cells</text>
+  <text x="1060" y="225" class="b-label" fill="#1e6b45" text-anchor="end">stylish</text>
+  <text x="560" y="215" class="b-note" text-anchor="middle">any vector</text>
+  <text x="760" y="215" class="b-note" text-anchor="middle">S7</text>
+  <text x="960" y="215" class="b-note" text-anchor="middle">notes &amp; threads</text>
+</svg>
+```
+:::
+
+::: {.columns .small}
+::: {.column width="50%"}
+**mixcel**: Excel files in, every cell kept as it was, styles read from the file.
+:::
+::: {.column width="50%"}
+**stylish**: any vector, no Excel needed. A standalone package for styles you set yourself.
+:::
+:::
+
+## The design: wrap the data
+
+- **The whole column is stylish.** Subset it, combine it, use it in dplyr.
+- **Built on S7.** Multiple dispatch decides how styles combine: styled × styled, styled × plain, plain × styled.
+- **The data keeps its own classes**: `c("stylish", <data's classes>, "S7_object")`, so `x + 1`, `mean(x)` and `lm()` just work.
+- **Four parts**, each an S7 property:
+
+| `font` | `cell` | `note` | `other` |
+|:--|:--|:--|:--|
+| family, size, bold, italic, underline, strike, colour | fill, alignment, borders per side | a note or a thread per element | anything else (e.g. `locked`) |
