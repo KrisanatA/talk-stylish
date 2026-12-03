@@ -109,6 +109,12 @@ x <- new_style(
 mean(x)
 x$cell$fill
 ```
+
+::: {.fragment}
+```{r}
+x
+```
+:::
 :::
 ::: {.column width="42%" .small}
 - Branched off mixcel: **no spreadsheet needed**
@@ -120,25 +126,6 @@ x$cell$fill
 :::
 
 `r tabs("stylish")`
-
-## {}
-
-::: {.question}
-We haven't **looked** at `x` yet.
-
-::: {.fragment}
-[What happens when you type `x`?]{.green}
-:::
-:::
-
-::: {.fragment .big-out}
-```{r}
-#| echo: false
-x
-```
-:::
-
-`r tabs("?")`
 
 ## A spreadsheet in your console {data-kicker="Printing"}
 
